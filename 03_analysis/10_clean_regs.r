@@ -806,17 +806,17 @@ df_plot <- df_plot %>%
       term == "age40 & 59" ~ "Age 40-59",
       term == "age60 & 80" ~ "Age 60-80",
 
-      term == "edu2High" ~ "High education",
-      term == "urbanUrban  " ~ "Urban ",
+      term == "edu2High+" ~ "High education",
+      term == "urbanUrban" ~ "Urban",
 
       term == "kids_13Children <13" ~ "Kids",
 
-      term == "norm2_waste" ~ "Waste srot norm",
+      term == "norm2_waste" ~ "Waste sort norm",
       term == "norm4_lifestyle" ~ "Lifestyle norm",
       term == "norm5_minimalist_neg" ~ "Minimalist norm",
 
-      term == "pbc_sustainability" ~ "Prod sustainability",
-      term == "pbc_durability" ~ "Prod durability",
+      term == "pbc_sustainability" ~ "Environmental product",
+      term == "pbc_durability" ~ "Durable product",
 
       TRUE ~ term
     )
@@ -936,24 +936,124 @@ ggplot(df_plot, aes(x = OR, y = label)) +
   )
 
 
+###############################################
+library(dplyr)
+library(ggplot2)
+library(scales)
 
+# -----------------------------
+# 1. Significance
+# -----------------------------
+df_plot <- df_plot %>%
+  mutate(
+    z = estimate / se,
+    p.value = 2 * pnorm(-abs(z)),
+    sig = case_when(
+      p.value < 0.001 ~ "***",
+      p.value < 0.01  ~ "**",
+      p.value < 0.05  ~ "*",
+      TRUE ~ ""
+    ),
+    significant = p.value < 0.05
+  )
 
+# -----------------------------
+# 2. Colors
+# -----------------------------
+base_colors <- c(
+  "Reduce"      = "#0e10ac",
+  "Second hand" = "#070a0a",
+  "Repair"      = "#9e1b72",
+  "Share"       = "#db8652",
+  "Donate"      = "#0c922c",
+  "Upcycle"     = "#491ea6"
+)
 
+light_colors <- scales::alpha(base_colors, 0.4)
 
+df_plot <- df_plot %>%
+  mutate(color_group = paste(model, significant))
 
+color_map <- c()
+for (m in names(base_colors)) {
+  color_map[paste(m, TRUE)]  <- base_colors[m]
+  color_map[paste(m, FALSE)] <- light_colors[m]
+}
 
+# -----------------------------
+# 3. Keep your original label order
+# -----------------------------
+label_order <- unique(df_plot$label)
 
+model_order <- c(
+  "Reduce",
+  "Second hand",
+  "Repair",
+  "Share",
+  "Donate",
+  "Upcycle"
+)
 
+df_plot$model <- factor(df_plot$model, levels = model_order)
 
+# -----------------------------
+# 4. Build starred labels
+# -----------------------------
+df_plot <- df_plot %>%
+  mutate(label_star = paste0(label, sig))
 
+# -----------------------------
+# 5. Create facet-specific y variable
+# -----------------------------
+# This preserves order within each facet/model
+y_levels <- unlist(lapply(model_order, function(m) {
+  subdat <- df_plot %>% filter(model == m)
 
+  unlist(lapply(label_order, function(lbl) {
+    vals <- unique(subdat$label_star[subdat$label == lbl])
+    paste(m, vals, sep = "___")
+  }))
+}))
 
+df_plot <- df_plot %>%
+  mutate(y_facet = paste(model, label_star, sep = "___"),
+         y_facet = factor(y_facet, levels = rev(y_levels)))
 
+# -----------------------------
+# 6. Plot
+# -----------------------------
+ggplot(df_plot, aes(x = OR, y = y_facet)) +
 
+  geom_vline(xintercept = 1, linetype = "dashed") +
 
+  geom_errorbarh(
+    aes(xmin = CI_low, xmax = CI_high),
+    height = 0.2,
+    color = "gray50"
+  ) +
 
+  geom_point(
+    aes(color = color_group),
+    size = 3
+  ) +
 
+  scale_x_log10() +
 
+  facet_wrap(~model, scales = "free_y") +
+
+  scale_y_discrete(
+    labels = function(x) sub("^.*?___", "", x)
+  ) +
+
+  scale_color_manual(values = color_map) +
+
+  theme_bw(base_size = 14) +
+  theme(
+    panel.grid.minor = element_blank(),
+    axis.text.y = element_text(size = 13),
+    strip.text = element_text(size = 14, face = "bold"),
+    legend.position = "none",
+    plot.title = element_text(size = 16, face = "bold"))
 
 
 
@@ -1874,7 +1974,7 @@ df_plot <- df_plot %>%
       term == "age40 & 59" ~ "Age 40-59",
       term == "age60 & 80" ~ "Age 60-80",
 
-      term == "edu2High" ~ "High education",
+      term == "edu2High+" ~ "High education",
       term == "urbanUrban  " ~ "Urban ",
 
       term == "kids_13Children <13" ~ "Kids",
@@ -2008,7 +2108,7 @@ df_plot <- df_plot %>%
       term == "age40 & 59" ~ "Age 40–59",
       term == "age60 & 80" ~ "Age 60–80",
 
-      term == "edu2High" ~ "High education",
+      term == "edu2High+" ~ "High education",
       term == "urbanUrban" ~ "Urban",
       term == "kids_13Children <13" ~ "Kids",
 
@@ -2321,36 +2421,95 @@ df_plot <- bind_rows(
   })
 )
 
-# ================================
-# 5. Clean labels (EDIT as needed)
-# ================================
+unique(df_plot$term)
+
+
+
 df_plot <- df_plot %>%
   dplyr::mutate(
     label = dplyr::case_when(
 
-      term == "maleMale" ~ "Gender (Male ==1)",
+      term == "maleMale" ~ "Gender (Male=1)",
 
-      term == "age40 & 59" ~ "Age 40-59",
-      term == "age60 & 80" ~ "Age 60-80",
+      term == "age40 & 59" ~ "Age 40–59",
+      term == "age60 & 80" ~ "Age 60–80",
 
-      term == "edu2High" ~ "High education",
-      term == "urbanUrban  " ~ "Urban ",
+      term == "edu2High+" ~ "High education",
+      term == "urbanUrban  " ~ "Urban",
 
       term == "kids_13Children <13" ~ "Kids",
 
-      term == "norm2_waste" ~ "Waste srot norm",
+      term == "norm2_waste" ~ "Waste norm",
       term == "norm4_lifestyle" ~ "Lifestyle norm",
       term == "norm5_minimalist_neg" ~ "Minimalist norm",
 
-      term == "pbc_sustainability" ~ "Prod sustainability",
-      term == "pbc_durability" ~ "Prod durability",
+      term == "pbc_sustainability" ~ "Product sustainability",
+      term == "pbc_durability" ~ "Product durability",
 
-      str_detect(term, "barrier_") ~ str_replace(term, "barrier_", "Barrier: "),
-      str_detect(term, "motiv_") ~ str_replace(term, "motiv_", "Motivation: "),
+      # ========================
+      # 2nd hand motivations
+      # ========================
+      term == "motiv_2hand_cheap"  ~ "Motivation: Cost",
+      term == "motiv_2hand_easy"   ~ "Motivation: Easy",
+      term == "motiv_2hand_enviro" ~ "Motivation: Environment",
+      term == "motiv_2hand_social" ~ "Motivation: Social",
+      term == "motiv_2hand_peer"   ~ "Motivation: Peer",
+
+      # ========================
+      # 2nd hand barriers
+      # ========================
+      term == "barrier_2hand_expensive" ~ "Barrier: Cost",
+      term == "barrier_2hand_effort"    ~ "Barrier: Effort",
+      term == "barrier_2hand_available" ~ "Barrier: Availability",
+      term == "barrier_2hand_peer"      ~ "Barrier: Peer",
+      term == "barrier_2hand_secure"    ~ "Barrier: Safety",
+      term == "barrier_2hand_trust"     ~ "Barrier: Trust",
+
+      # ========================
+      # Repair motivations
+      # ========================
+      term == "motiv_repair_convinient" ~ "Motivation: Cost",
+      term == "motiv_repair_easy"       ~ "Motivation: Easy",
+      term == "motiv_repair_enviro"     ~ "Motivation: Environment",
+      term == "motiv_repair_social"     ~ "Motivation: Social",
+      term == "motiv_repair_peer"       ~ "Motivation: Peer",
+      term == "motiv_repair_none"       ~ "Motivation: None",
+
+      # ========================
+      # Repair barriers
+      # ========================
+      term == "barrier_repair_expensive" ~ "Barrier: Cost",
+      term == "barrier_repair_effort"    ~ "Barrier: Skills",
+      term == "barrier_repair_available" ~ "Barrier: Time",
+      term == "barrier_repair_peer"      ~ "Barrier: Availability",
+      term == "barrier_repair_secure"    ~ "Barrier: Peer",
+      term == "barrier_repair_trust"     ~ "Barrier: Safety",
+      term == "barrier_repair_none"      ~ "Barrier: None",
+
+      # ========================
+      # Recycle motivations
+      # ========================
+      term == "motiv_recycle_cheap"  ~ "Motivation: Cost",
+      term == "motiv_recycle_easy"   ~ "Motivation: Easy",
+      term == "motiv_recycle_enviro" ~ "Motivation: Environment",
+      term == "motiv_recycle_social" ~ "Motivation: Social",
+      term == "motiv_recycle_peer"   ~ "Motivation: Peer",
+      term == "motiv_recycle_none"   ~ "Motivation: None",
+
+      # ========================
+      # Recycle barriers
+      # ========================
+      term == "barrier_recycle_expensive" ~ "Barrier: Cost",
+      term == "barrier_recycle_effort"    ~ "Barrier: Skills",
+      term == "barrier_recycle_time"      ~ "Barrier: Time",
+      term == "barrier_recycle_available" ~ "Barrier: Availability",
+      term == "barrier_recycle_trust"     ~ "Barrier: Social norm",
+      term == "barrier_recycle_none"      ~ "Barrier: None",
 
       TRUE ~ term
     )
   )
+
 
 # ================================
 # 6. Classify type (optional color)
@@ -2458,17 +2617,19 @@ theme(
 # ================================
 # 1. CLEAN LABELS
 # ================================
+
 df_plot <- df_plot %>%
   dplyr::mutate(
     label = dplyr::case_when(
 
-      term == "maleMale" ~ "Gender (Male = 1)",
+      term == "maleMale" ~ "Gender (Male=1)",
 
       term == "age40 & 59" ~ "Age 40–59",
       term == "age60 & 80" ~ "Age 60–80",
 
-      term == "edu2High" ~ "High education",
-      term == "urbanUrban" ~ "Urban",
+      term == "edu2High+" ~ "High education",
+      term == "urbanUrban  " ~ "Urban",
+
       term == "kids_13Children <13" ~ "Kids",
 
       term == "norm2_waste" ~ "Waste norm",
@@ -2478,12 +2639,70 @@ df_plot <- df_plot %>%
       term == "pbc_sustainability" ~ "Product sustainability",
       term == "pbc_durability" ~ "Product durability",
 
-      str_detect(term, "^barrier_") ~ str_replace(term, "barrier_", "Barrier: "),
-      str_detect(term, "^motiv_") ~ str_replace(term, "motiv_", "Motivation: "),
+      # ========================
+      # 2nd hand motivations
+      # ========================
+      term == "motiv_2hand_cheap"  ~ "Motivation: Cost",
+      term == "motiv_2hand_easy"   ~ "Motivation: Easy",
+      term == "motiv_2hand_enviro" ~ "Motivation: Environment",
+      term == "motiv_2hand_social" ~ "Motivation: Social",
+      term == "motiv_2hand_peer"   ~ "Motivation: Peer",
+
+      # ========================
+      # 2nd hand barriers
+      # ========================
+      term == "barrier_2hand_expensive" ~ "Barrier: Cost",
+      term == "barrier_2hand_effort"    ~ "Barrier: Effort",
+      term == "barrier_2hand_available" ~ "Barrier: Availability",
+      term == "barrier_2hand_peer"      ~ "Barrier: Peer",
+      term == "barrier_2hand_secure"    ~ "Barrier: Safety",
+      term == "barrier_2hand_trust"     ~ "Barrier: Trust",
+
+      # ========================
+      # Repair motivations
+      # ========================
+      term == "motiv_repair_convinient" ~ "Motivation: Cost",
+      term == "motiv_repair_easy"       ~ "Motivation: Easy",
+      term == "motiv_repair_enviro"     ~ "Motivation: Environment",
+      term == "motiv_repair_social"     ~ "Motivation: Social",
+      term == "motiv_repair_peer"       ~ "Motivation: Peer",
+      term == "motiv_repair_none"       ~ "Motivation: None",
+
+      # ========================
+      # Repair barriers
+      # ========================
+      term == "barrier_repair_expensive" ~ "Barrier: Cost",
+      term == "barrier_repair_effort"    ~ "Barrier: Skills",
+      term == "barrier_repair_available" ~ "Barrier: Time",
+      term == "barrier_repair_peer"      ~ "Barrier: Availability",
+      term == "barrier_repair_secure"    ~ "Barrier: Peer",
+      term == "barrier_repair_trust"     ~ "Barrier: Safety",
+      term == "barrier_repair_none"      ~ "Barrier: None",
+
+      # ========================
+      # Recycle motivations
+      # ========================
+      term == "motiv_recycle_cheap"  ~ "Motivation: Cost",
+      term == "motiv_recycle_easy"   ~ "Motivation: Easy",
+      term == "motiv_recycle_enviro" ~ "Motivation: Environment",
+      term == "motiv_recycle_social" ~ "Motivation: Social",
+      term == "motiv_recycle_peer"   ~ "Motivation: Peer",
+      term == "motiv_recycle_none"   ~ "Motivation: None",
+
+      # ========================
+      # Recycle barriers
+      # ========================
+      term == "barrier_recycle_expensive" ~ "Barrier: Cost",
+      term == "barrier_recycle_effort"    ~ "Barrier: Skills",
+      term == "barrier_recycle_time"      ~ "Barrier: Time",
+      term == "barrier_recycle_available" ~ "Barrier: Availability",
+      term == "barrier_recycle_trust"     ~ "Barrier: Social norm",
+      term == "barrier_recycle_none"      ~ "Barrier: None",
 
       TRUE ~ term
     )
   )
+
 
 # ================================
 # 2. CLASSIFY TYPE
@@ -2496,6 +2715,93 @@ df_plot <- df_plot %>%
       TRUE ~ "Core"
     )
   )
+
+  
+df_plot <- df_plot %>%
+  dplyr::mutate(
+    label = dplyr::case_when(
+
+      term == "maleMale" ~ "Gender (Male=1)",
+
+      term == "age40 & 59" ~ "Age 40–59",
+      term == "age60 & 80" ~ "Age 60–80",
+
+      term == "edu2High+" ~ "High education",
+      term == "urbanUrban  " ~ "Urban",
+
+      term == "kids_13Children <13" ~ "Kids",
+
+      term == "norm2_waste" ~ "Waste norm",
+      term == "norm4_lifestyle" ~ "Lifestyle norm",
+      term == "norm5_minimalist_neg" ~ "Minimalist norm",
+
+      term == "pbc_sustainability" ~ "Environmental product",
+      term == "pbc_durability" ~ "Durable product",
+
+      # ========================
+      # 2nd hand motivations
+      # ========================
+      term == "motiv_2hand_cheap"  ~ "Motivation: Cost",
+      term == "motiv_2hand_easy"   ~ "Motivation: Easy",
+      term == "motiv_2hand_enviro" ~ "Motivation: Environment",
+      term == "motiv_2hand_social" ~ "Motivation: Social",
+      term == "motiv_2hand_peer"   ~ "Motivation: Peer",
+
+      # ========================
+      # 2nd hand barriers
+      # ========================
+      term == "barrier_2hand_expensive" ~ "Barrier: Cost",
+      term == "barrier_2hand_effort"    ~ "Barrier: Effort",
+      term == "barrier_2hand_available" ~ "Barrier: Availability",
+      term == "barrier_2hand_peer"      ~ "Barrier: Peer",
+      term == "barrier_2hand_secure"    ~ "Barrier: Safety",
+      term == "barrier_2hand_trust"     ~ "Barrier: Trust",
+
+      # ========================
+      # Repair motivations
+      # ========================
+      term == "motiv_repair_convinient" ~ "Motivation: Cost",
+      term == "motiv_repair_easy"       ~ "Motivation: Easy",
+      term == "motiv_repair_enviro"     ~ "Motivation: Environment",
+      term == "motiv_repair_social"     ~ "Motivation: Social",
+      term == "motiv_repair_peer"       ~ "Motivation: Peer",
+      term == "motiv_repair_none"       ~ "Motivation: None",
+
+      # ========================
+      # Repair barriers
+      # ========================
+      term == "barrier_repair_expensive" ~ "Barrier: Cost",
+      term == "barrier_repair_effort"    ~ "Barrier: Skills",
+      term == "barrier_repair_available" ~ "Barrier: Time",
+      term == "barrier_repair_peer"      ~ "Barrier: Availability",
+      term == "barrier_repair_secure"    ~ "Barrier: Peer",
+      term == "barrier_repair_trust"     ~ "Barrier: Safety",
+      term == "barrier_repair_none"      ~ "Barrier: None",
+
+      # ========================
+      # Recycle motivations
+      # ========================
+      term == "motiv_recycle_cheap"  ~ "Motivation: Cost",
+      term == "motiv_recycle_easy"   ~ "Motivation: Easy",
+      term == "motiv_recycle_enviro" ~ "Motivation: Environment",
+      term == "motiv_recycle_social" ~ "Motivation: Social",
+      term == "motiv_recycle_peer"   ~ "Motivation: Peer",
+      term == "motiv_recycle_none"   ~ "Motivation: None",
+
+      # ========================
+      # Recycle barriers
+      # ========================
+      term == "barrier_recycle_expensive" ~ "Barrier: Cost",
+      term == "barrier_recycle_effort"    ~ "Barrier: Skills",
+      term == "barrier_recycle_time"      ~ "Barrier: Time",
+      term == "barrier_recycle_available" ~ "Barrier: Availability",
+      term == "barrier_recycle_trust"     ~ "Barrier: Social norm",
+      term == "barrier_recycle_none"      ~ "Barrier: None",
+
+      TRUE ~ term
+    )
+  )
+
 
 # ================================
 # 3. DEFINE FIXED CORE ORDER
@@ -2513,6 +2819,31 @@ core_order <- rev(c(
   "Product sustainability",
   "Product durability"
 ))
+
+df_plot <- df_plot %>%
+  dplyr::mutate(
+    signif = dplyr::case_when(
+      p.value < 0.001 ~ "***",
+      p.value < 0.01  ~ "**",
+      p.value < 0.05  ~ "*",
+      TRUE ~ ""
+    )
+  )
+
+  
+df_plot <- df_plot %>%
+  dplyr::mutate(
+    label = paste0(label, signif)
+  )
+
+df_plot <- df_plot %>%
+  dplyr::mutate(
+    color_type = dplyr::case_when(
+      p.value >= 0.05 ~ "Not significant",
+      TRUE ~ type
+    )
+  )
+
 
 # ================================
 # 4. COMPUTE EFFECT SIZES FOR ORDERING
@@ -2573,7 +2904,7 @@ df_plot$model <- factor(df_plot$model,
 # ================================
 # 8. PLOT (FACETED FOREST PLOT)
 # ================================
-p <- ggplot(df_plot, aes(x = OR, y = label, color = type))
+p <- ggplot(df_plot, aes(x = OR, y = label, color = color_type))
 
 p +
   geom_vline(xintercept = 1, linetype = "dashed", size = 0.3) +
@@ -2584,7 +2915,10 @@ p +
     size = 0.5
   ) +
 
-  geom_point(size = 5) +
+  geom_point(
+    aes(alpha = color_type),
+    size = 5
+  ) +
 
   facet_wrap(~model, scales = "free_y") +
 
@@ -2593,8 +2927,16 @@ p +
   scale_color_manual(values = c(
     "Core" = "#d68d34",
     "Motivation" = "#3457d6",
-    "Barrier" = "#b6155d"
+    "Barrier" = "#b6155d",
+    "Not significant" = "grey70"
   )) +
+
+  scale_alpha_manual(values = c(
+    "Core" = 1,
+    "Motivation" = 1,
+    "Barrier" = 1,
+    "Not significant" = 0.6
+  ), guide = "none") +
 
   theme_bw(base_size = 14) +
   theme(
