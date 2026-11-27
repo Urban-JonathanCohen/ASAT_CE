@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3eb">
+  <meta name="description" content="An interactive companion to research on how people engage with six circular economy behaviours in South Tyrol.">
+  <title>Six ways around — circular economy behaviours</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data/results.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Six ways around, home">
+      <span class="mark" aria-hidden="true">↻</span>
+      <span>Six ways around</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#behaviours">The six behaviours</a>
+      <a href="#findings">What we found</a>
+      <a href="#methods">How we studied it</a>
+      <a href="#beyond-paper">Explore more</a>
+    </nav>
+    <a class="header-link" href="https://doi.org/10.1007/s43615-026-01147-z" target="_blank" rel="noreferrer">Read the paper <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main">
+    <section class="hero section-wrap" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> A research companion · South Tyrol, Italy</p>
+        <h1>Circular living<br>is not <em>one</em> behaviour.</h1>
+        <p class="hero-deck">People reduce, reuse, repair, share, donate and upcycle for different reasons — and run into different obstacles along the way. Explore what a survey of 994 residents can tell us about those differences.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#findings">Explore the findings <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#methods">See how the study works <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-meta"><span>Original survey research</span><span>Six behaviour domains</span><span>Published 2026</span></div>
+      </div>
+      <div class="hero-art" aria-label="Six circular pathways representing six different circular economy behaviours">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-three"></div>
+        <div class="orbit-label label-reduce">Reduce</div>
+        <div class="orbit-label label-buy">Buy second-hand</div>
+        <div class="orbit-label label-repair">Repair</div>
+        <div class="orbit-label label-share">Share</div>
+        <div class="orbit-label label-donate">Donate</div>
+        <div class="orbit-label label-upcycle">Upcycle</div>
+        <div class="orbit-core"><span>one<br>shared<br>future</span></div>
+        <span class="orbit-spark spark-one" aria-hidden="true">✳</span>
+        <span class="orbit-spark spark-two" aria-hidden="true">✳</span>
+      </div>
+      <div class="hero-bottom">
+        <p><span class="small-caps">The paper</span> <strong>How Do Consumers Engage With Circularity?</strong> Differences Across Six Circular Economy Behaviours</p>
+        <a href="https://doi.org/10.1007/s43615-026-01147-z" target="_blank" rel="noreferrer">Cohen, Balest, Tomasi &amp; Rosado · <i>Circular Economy and Sustainability</i> · 2026 <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="intro-band">
+      <div class="section-wrap intro-grid">
+        <p class="eyebrow">The question</p>
+        <div>
+          <h2>What helps people keep materials in use — and what gets in the way?</h2>
+          <p>Policy often talks about “circular behaviour” as if it were one thing. This study looks across six practices in the product lifecycle and asks whether the same people, beliefs and conditions shape each one. The short answer: not quite.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap behaviours-section" id="behaviours">
+      <div class="section-heading">
+        <p class="eyebrow">01 / The behaviour map</p>
+        <h2>Six routes through a circular economy</h2>
+        <p>Each practice is a different action, with a different point of friction. Select a card to open its study note.</p>
+      </div>
+      <div class="behaviour-grid" id="behaviour-grid">
+        <button class="behaviour-card is-selected" type="button" data-behaviour="reduce" aria-pressed="true">
+          <span class="card-index">01</span><span class="card-icon" aria-hidden="true">↓</span>
+          <span class="card-title">Reduce</span><span class="card-desc">Buy less; avoid unnecessary consumption.</span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="behaviour-card" type="button" data-behaviour="secondhand" aria-pressed="false">
+          <span class="card-index">02</span><span class="card-icon" aria-hidden="true">↗</span>
+          <span class="card-title">Buy second-hand</span><span class="card-desc">Choose pre-owned goods over new ones.</span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="behaviour-card" type="button" data-behaviour="repair" aria-pressed="false">
+          <span class="card-index">03</span><span class="card-icon" aria-hidden="true">⌁</span>
+          <span class="card-title">Repair</span><span class="card-desc">Maintain products and extend their useful life.</span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="behaviour-card" type="button" data-behaviour="share" aria-pressed="false">
+          <span class="card-index">04</span><span class="card-icon" aria-hidden="true">⇄</span>
+          <span class="card-title">Share</span><span class="card-desc">Access goods collaboratively instead of owning individually.</span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="behaviour-card" type="button" data-behaviour="donate" aria-pressed="false">
+          <span class="card-index">05</span><span class="card-icon" aria-hidden="true">♡</span>
+          <span class="card-title">Donate</span><span class="card-desc">Pass useful items on to other people or organisations.</span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="behaviour-card" type="button" data-behaviour="upcycle" aria-pressed="false">
+          <span class="card-index">06</span><span class="card-icon" aria-hidden="true">✳</span>
+          <span class="card-title">Upcycle</span><span class="card-desc">Transform discarded materials into something useful or higher-value.</span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+      <aside class="behaviour-note" id="behaviour-note" aria-live="polite">
+        <span class="note-kicker">A closer look · Reduction</span>
+        <p>The published abstract highlights minimalist values as a key correlate of reduction. That makes this behaviour distinct: it is about preventing demand, not choosing a different way to acquire or manage a product.</p>
+      </aside>
+    </section>
+
+    <section class="findings-section" id="findings">
+      <div class="section-wrap">
+        <div class="section-heading section-heading-light">
+          <p class="eyebrow">02 / What the study found</p>
+          <h2>Different actions.<br><em>Different</em> levers.</h2>
+          <p>The published article’s abstract points to behaviour-specific patterns, with practical and structural barriers often outweighing broad pro-environmental intentions. The estimates below are regenerated from project data and are labelled separately from the article’s reported claims.</p>
+        </div>
+        <div class="finding-grid">
+          <article class="finding-card finding-feature">
+            <span class="finding-number">01</span>
+            <p class="finding-label">Make the action easier</p>
+            <h3>Friction can matter more than good intentions.</h3>
+            <p>Across the study, structural and practical barriers were associated with markedly lower engagement — by up to 88% in the reported odds. The implication is not “motivation never matters”; it is that motivation may not overcome an inconvenient, risky or unavailable option.</p>
+            <div class="metric-lockup"><strong>−88%</strong><span>maximum reduction in odds<br>reported in the paper abstract</span></div>
+          </article>
+          <article class="finding-card">
+            <span class="finding-number">02</span>
+            <p class="finding-label">Match the intervention</p>
+            <h3>One message will not fit every practice.</h3>
+            <p>Second-hand purchasing is linked to household composition and lifestyle norms. Repair is more closely tied to perceived product durability and age. Reduction reflects minimalist values.</p>
+          </article>
+          <article class="finding-card">
+            <span class="finding-number">03</span>
+            <p class="finding-label">Be cautious about attitudes</p>
+            <h3>Donation and upcycling show weaker attitudinal links.</h3>
+            <p>For these practices, individual attitudes may tell less of the story. Context, available systems, skills and opportunity may deserve more attention — a direction for future research, not a causal conclusion from this survey.</p>
+          </article>
+        </div>
+        <div class="finding-footer">
+          <span>Takeaway</span>
+          <p>Design for the specific behaviour: reduce friction, align support with the motivation that matters, and avoid treating “circularity” as one uniform outcome.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap explorer-section">
+      <div class="section-heading">
+        <p class="eyebrow">03 / Interactive results</p>
+        <h2>Explore the estimates</h2>
+        <p>Switch between the project’s six socio-economic ordinal models and supplementary binary barrier models. Estimates and weighted response distributions are regenerated from the local project data; these are associations, not predicted policy impacts.</p>
+      </div>
+      <div class="explorer-layout">
+        <div class="explorer-controls">
+          <label for="result-behaviour">Choose a behaviour</label>
+          <select id="result-behaviour">
+            <option value="reduce">Reduction</option>
+            <option value="secondhand">Second-hand purchasing</option>
+            <option value="repair">Repair</option>
+            <option value="share">Sharing</option>
+            <option value="donate">Donation</option>
+            <option value="upcycle">Upcycling (published paper)</option>
+            <option value="recycle">Recycling (project files only)</option>
+          </select>
+          <div class="segmented" role="group" aria-label="Estimate type">
+            <button type="button" data-estimate="main" aria-pressed="true">Main model</button>
+            <button type="button" data-estimate="barrier" aria-pressed="false">Barriers &amp; enablers</button>
+          </div>
+          <p class="control-help">Main models are survey-weighted ordinal logit. Supplementary models are survey-weighted binary logit. Odds ratios from different specifications should not be compared as if they were the same effect.</p>
+          <div class="chart-legend"><span class="legend-dot"></span> Odds ratio <span class="legend-line"></span> 95% confidence interval <span class="legend-reference"></span> No association (OR = 1)</div>
+          <div class="data-downloads"><a href="analysis/companion_analysis.R" download>Download the R analysis ↗</a><a href="data/results.json" download>Download aggregate estimates ↗</a></div>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-heading">
+            <div><p class="eyebrow" id="chart-source">Project analysis · ordinal model</p><h3 id="chart-title">Reduction</h3></div>
+            <span class="chart-scale">Log scale</span>
+          </div>
+          <div class="chart-scroll">
+            <svg id="effect-chart" viewBox="0 0 760 340" role="img" aria-labelledby="chart-svg-title chart-svg-desc"></svg>
+          </div>
+          <p class="chart-caption" id="chart-caption" aria-live="polite"></p>
+          <div class="response-frequency" id="response-frequency">
+            <p class="eyebrow">Weighted response distribution</p>
+            <div class="response-stack" id="frequency-stack"></div>
+            <div class="response-legend" id="frequency-legend"></div>
+          </div>
+          <div class="sr-only" id="chart-table-wrap"></div>
+        </div>
+      </div>
+      <div class="scope-warning" id="scope-warning">
+        <span aria-hidden="true">!</span>
+        <p><strong>Important scope note.</strong> The published article identifies CE6 as <em>upcycling</em>, but the local working analysis files label CE6 as <em>recycling</em>. The recycling estimates below are kept under that working label and are not presented as upcycling results.</p>
+      </div>
+      <div class="odds-tool">
+        <div class="odds-copy">
+          <p class="eyebrow">A small methods tool</p>
+          <h3>Odds are not probabilities.</h3>
+          <p>An odds ratio compares odds between two groups. Translate an OR into probability only after setting a baseline probability; the same OR can imply different probability changes at different baselines.</p>
+        </div>
+        <div class="odds-controls">
+          <label for="or-input">Odds ratio <output id="or-value" for="or-input">0.12</output></label>
+          <input id="or-input" type="range" min="0.05" max="6" step="0.01" value="0.12">
+          <label for="baseline-input">Starting probability <output id="baseline-value" for="baseline-input">25%</output></label>
+          <input id="baseline-input" type="range" min="5" max="80" step="1" value="25">
+          <div class="probability-result"><span>Starting probability</span><strong id="starting-probability">25%</strong><span>Probability after applying this OR</span><strong id="changed-probability">4%</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="methods-section" id="methods">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <p class="eyebrow">04 / How we studied it</p>
+          <h2>From survey answers<br>to comparable evidence</h2>
+          <p>The design recognises that a person may reduce consumption often, but repair rarely. Each action gets its own model rather than being collapsed into a single “green consumer” score.</p>
+        </div>
+        <div class="method-flow" aria-label="Study workflow">
+          <article><span>01</span><h3>Ask</h3><p>Survey residents about circular practices, beliefs, household context and perceived barriers.</p></article>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <article><span>02</span><h3>Weight</h3><p>Apply survey weights so estimates better reflect the target population, not just the people who answered.</p></article>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <article><span>03</span><h3>Model</h3><p>Estimate one ordered-response model for each behaviour, then compare patterns across practices.</p></article>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <article><span>04</span><h3>Check</h3><p>Use binary and continuous specifications as robustness checks, plus targeted models of barriers and enablers.</p></article>
+        </div>
+        <div class="methods-detail">
+          <div class="method-main">
+            <p class="eyebrow">The primary model</p>
+            <h3>Survey-weighted ordinal logistic regression</h3>
+            <p>Each behaviour is measured in ordered frequency categories. An ordinal logistic model uses that ordering without assuming the gap between “rarely” and “sometimes” is exactly the same as the gap between “often” and “very often.” It estimates category thresholds and predictor effects.</p>
+            <div class="equation" aria-label="Logit of the probability of being at or below response category j equals threshold alpha j minus predictors x beta">
+              <span>logit [ P(Y ≤ j) ]</span><span>=</span><span>α<sub>j</sub> − Xβ</span>
+            </div>
+            <p><strong>Proportional-odds idea:</strong> the same predictor slope is assumed across the response thresholds. A positive coefficient means higher odds of being in a higher-frequency category; its odds ratio is <code>exp(β)</code>. The companion models use the project’s four response levels (Never, Rarely, Sometimes, Often).</p>
+            <details>
+              <summary>What does the model assume?</summary>
+              <p>It assumes ordered response categories and a common slope across cut-points (the proportional-odds assumption). This is a useful compact summary of an ordered outcome, but it does not prove that the relationship is causal or that the outcome categories are equally spaced.</p>
+            </details>
+          </div>
+          <div class="method-aside">
+            <div class="aside-card">
+              <p class="eyebrow">The sample</p>
+              <strong>994</strong>
+              <p>respondents in the project’s methods documentation; the target population is residents of South Tyrol (Alto Adige), Northern Italy.</p>
+            </div>
+            <div class="aside-card">
+              <p class="eyebrow">The weights</p>
+              <strong>Population-aware</strong>
+              <p>Project documentation describes ASTAT post-stratification weights. Weighting adjusts contributions to better represent the target population; it does not make the survey experimental.</p>
+            </div>
+          </div>
+        </div>
+        <div class="method-steps">
+          <article class="method-step">
+            <span class="step-number">A</span><div><h3>Six separate outcomes</h3><p>Consumption reduction, second-hand purchasing, repair, sharing, donation and upcycling each have their own ordinal model. A predictor can matter for one behaviour and not another.</p></div>
+          </article>
+          <article class="method-step">
+            <span class="step-number">B</span><div><h3>Robustness checks</h3><p>Binary models collapse response frequency into lower versus higher engagement, while continuous indices summarise behaviour across domains. These checks ask whether broad patterns persist under alternative outcome definitions; they do not replace the behaviour-specific ordinal analysis.</p></div>
+          </article>
+          <article class="method-step">
+            <span class="step-number">C</span><div><h3>Targeted barriers and enablers</h3><p>Supplementary project analyses examine selected behaviours with behaviour-specific obstacles and motivators. These binary models contrast Never/Rarely with Sometimes/Often and include the available predictors in the project’s RDS file. Because the serialized input lacks the PBC scales present in some older outputs, those predictors are not in the regenerated supplementary models. The working CE6 outcome is recycling; it is not merged with published upcycling findings here.</p></div>
+          </article>
+          <article class="method-step">
+            <span class="step-number">D</span><div><h3>Separation sensitivity check</h3><p>The companion R script checks whether a binary model has perfect or near-perfect prediction, which can make ordinary logistic estimates unstable. It finds no separation flag for its three working outcomes. It also fits unweighted Firth-penalised models as a sensitivity comparison; those are not survey-design-adjusted substitutes for the weighted model.</p></div>
+          </article>
+        </div>
+        <aside class="interpretation-box">
+          <span class="interpretation-icon" aria-hidden="true">i</span>
+          <p><strong>Read associations, not causes.</strong> These are observational, self-reported survey analyses. A strong odds ratio does not show that changing the predictor will produce the same-sized change in behaviour, and an odds ratio is not a percentage-point change in probability.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-wrap beyond-section" id="beyond-paper">
+      <div class="section-heading">
+        <p class="eyebrow">05 / Beyond the article</p>
+        <h2>A few views from the research workspace</h2>
+        <p>These supplementary project figures add context to the article’s central argument. They are exploratory outputs, not a substitute for the published tables, and some represent working analyses rather than final-paper figures.</p>
+      </div>
+      <div class="figure-grid">
+        <figure class="research-figure">
+          <a href="images/circularity-by-gender.png" target="_blank" rel="noreferrer" aria-label="Open the circularity by gender figure in a new tab">
+            <img src="images/circularity-by-gender.png" alt="Box plots compare the overall circular economy index for women and men; the distributions overlap substantially." loading="lazy">
+          </a>
+          <figcaption><span>01 · Overall index</span><strong>Circularity scores by gender</strong><p>A broad composite can hide differences between individual behaviours. Read this alongside the separate behaviour models.</p></figcaption>
+        </figure>
+        <figure class="research-figure">
+          <a href="images/behavior-correlations.png" target="_blank" rel="noreferrer" aria-label="Open the behaviour correlation matrix in a new tab">
+            <img src="images/behavior-correlations.png" alt="Correlation matrix shows moderate positive associations among several circular economy practices, including sharing and donation." loading="lazy">
+          </a>
+          <figcaption><span>02 · Relationships</span><strong>Behaviours are related, not identical</strong><p>The project’s correlation plot shows that some practices co-occur, while others are only weakly connected.</p></figcaption>
+        </figure>
+        <figure class="research-figure">
+          <a href="images/policy-preferences.png" target="_blank" rel="noreferrer" aria-label="Open the policy preference figure in a new tab">
+            <img src="images/policy-preferences.png" alt="Grouped horizontal bars show weighted support for six policy incentives across four circular economy engagement groups." loading="lazy">
+          </a>
+          <figcaption><span>03 · Policy preferences</span><strong>Support varies across groups</strong><p>Weighted support for tax, price, cash, waste-fee, sharing and discount incentives differs by circularity group.</p></figcaption>
+        </figure>
+      </div>
+      <div class="extra-notes">
+      <details>
+        <summary>What is included in the interactive analysis files?</summary>
+        <p>The linked R script reads the local <code>01_data/df_tpb.rds</code>, fits six separate survey-weighted ordinal logistic models and three supplementary survey-weighted binary logistic models, then writes weighted response frequencies and aggregate coefficient estimates. The site includes only these summary statistics—not respondent-level records. The primary models are the project socio-economic specification; they should not be interpreted as a full reproduction of every model in the article.</p>
+      </details>
+        <details>
+          <summary>What is the separation analysis, and why is it here?</summary>
+          <p>The supplied script (<code>03_analysis/12_separation.r</code>) is a diagnostic companion for selected binary models. Logistic regression can produce unstable or effectively infinite estimates when predictors perfectly divide the outcome (separation). The script checks this, compares survey-weighted estimates with ordinary and Firth-penalised fits, and writes diagnostic reports. Its report flags no separation for dummy_ce2, dummy_ce3 or dummy_ce6. This is a robustness note from the project workflow, not a central published finding.</p>
+        </details>
+        <details>
+          <summary>Why does the project mention recycling when the paper says upcycling?</summary>
+          <p>The published abstract names upcycling as the sixth domain. The local project materials and diagnostic outputs consistently label CE6 as recycling. Until the final article’s full methods or supplementary material confirms how that change was handled, the site reports the published domain as upcycling and keeps working-file recycling estimates clearly separated.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="closing-section">
+      <div class="section-wrap closing-grid">
+        <div><p class="eyebrow">The practical point</p><h2>Make the sustainable choice a workable choice.</h2></div>
+        <p>Support should follow the behaviour: trusted second-hand markets, repairable products and accessible repair services, lower-friction routes for passing goods on, and further study of the conditions that make upcycling possible.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section-wrap footer-grid">
+      <div><a class="wordmark" href="#top"><span class="mark" aria-hidden="true">↻</span><span>Six ways around</span></a><p>An interactive companion to the research paper. Interpretive resource; the journal article is the authoritative publication.</p></div>
+      <div class="footer-citation"><p class="eyebrow">Cite the paper</p><p>Cohen, J. D., Balest, J., Tomasi, S., &amp; Rosado, L. (2026). How Do Consumers Engage With Circularity? Differences Across Six Circular Economy Behaviours. <i>Circular Economy and Sustainability</i>.</p><a href="https://doi.org/10.1007/s43615-026-01147-z" target="_blank" rel="noreferrer">https://doi.org/10.1007/s43615-026-01147-z ↗</a></div>
+      <p class="footer-note">Made for learning and exploration.<br>Associations are not causal effects.</p>
+    </div>
+  </footer>
+</body>
+</html>
